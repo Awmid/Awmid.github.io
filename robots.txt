@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://awmid.github.io/sitemap.xml
