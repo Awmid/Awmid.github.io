@@ -34,14 +34,14 @@
   </script>
   <style>
     :root {
-      --ink: #e5edf7;
-      --muted: #a8b4c4;
-      --navy: #0b1120;
-      --panel: rgba(18, 29, 48, 0.86);
-      --line: rgba(148, 163, 184, 0.16);
-      --accent: #67e8f9;
-      --green: #86efac;
-      --amber: #fcd34d;
+      --ink: #17191c;
+      --muted: #62676d;
+      --paper: #f2f0e9;
+      --panel: #fbfaf6;
+      --line: #cfccc2;
+      --accent: #0b6b58;
+      --green: #147a52;
+      --amber: #9a6410;
     }
     * { box-sizing: border-box; }
     html { scroll-behavior: smooth; }
@@ -51,142 +51,178 @@
       font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
       line-height: 1.65;
       color: var(--ink);
-      background:
-        radial-gradient(circle at 12% 0%, rgba(34, 211, 238, 0.10), transparent 28rem),
-        radial-gradient(circle at 92% 18%, rgba(99, 102, 241, 0.10), transparent 24rem),
-        var(--navy);
+      background: var(--paper);
     }
-    .shell { width: min(1120px, calc(100% - 40px)); margin: 0 auto; }
+    .shell { width: min(1180px, calc(100% - 48px)); margin: 0 auto; }
     header {
-      padding: 38px 0 12px;
+      min-height: 88px;
       display: flex;
       align-items: center;
       justify-content: space-between;
+      border-bottom: 1px solid var(--ink);
     }
     .brand {
       color: var(--ink);
-      font-size: 1rem;
+      font-family: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+      font-size: 0.92rem;
       font-weight: 800;
-      letter-spacing: 0.08em;
+      letter-spacing: 0.02em;
       text-decoration: none;
-      text-transform: uppercase;
     }
     .github-link {
       color: var(--muted);
-      font-size: 0.92rem;
+      font-size: 0.88rem;
       font-weight: 700;
       text-decoration: none;
+      border-bottom: 1px solid transparent;
     }
-    .github-link:hover { color: var(--accent); }
+    .github-link:hover { color: var(--accent); border-bottom-color: var(--accent); }
+    .github-link:focus-visible,
+    .brand:focus-visible,
+    .repo-card a:focus-visible,
+    footer a:focus-visible {
+      outline: 3px solid #b7791f;
+      outline-offset: 4px;
+    }
     main { padding-bottom: 48px; }
     .hero {
       display: grid;
-      grid-template-columns: minmax(0, 1fr) auto;
-      gap: 32px;
-      align-items: end;
-      padding: 76px 0 52px;
+      grid-template-columns: minmax(0, 1fr) 280px;
+      gap: 64px;
+      align-items: start;
+      padding: 68px 0 72px;
     }
     .eyebrow {
-      margin: 0 0 14px;
+      margin: 0 0 18px;
       color: var(--accent);
-      font-size: 0.78rem;
+      font-family: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+      font-size: 0.75rem;
       font-weight: 800;
-      letter-spacing: 0.16em;
-      text-transform: uppercase;
+      letter-spacing: 0.08em;
     }
     h1 {
-      max-width: 760px;
+      max-width: 800px;
       margin: 0;
-      font-size: clamp(2.5rem, 7vw, 5.25rem);
-      line-height: 0.98;
-      letter-spacing: -0.055em;
+      font-size: clamp(3.25rem, 8vw, 6.7rem);
+      line-height: 0.88;
+      letter-spacing: -0.068em;
+      text-wrap: balance;
     }
     .hero-copy {
-      max-width: 690px;
-      margin: 24px 0 0;
+      max-width: 650px;
+      margin: 28px 0 0;
       color: var(--muted);
-      font-size: clamp(1.05rem, 2vw, 1.22rem);
+      font-size: clamp(1.05rem, 2vw, 1.28rem);
+      line-height: 1.55;
     }
-    .chip-list {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      justify-content: flex-end;
-      max-width: 260px;
+    .platform {
+      margin-top: 8px;
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
     }
-    .chip {
-      border: 1px solid var(--line);
-      border-radius: 999px;
-      padding: 7px 11px;
-      color: #cbd5e1;
-      background: rgba(15, 23, 42, 0.55);
+    .platform-row {
+      display: grid;
+      grid-template-columns: 58px 1fr;
+      gap: 12px;
+      padding: 14px 0;
+      border-bottom: 1px solid var(--line);
+    }
+    .platform-row:last-child { border-bottom: 0; }
+    .platform-row dt,
+    .platform-row dd {
+      margin: 0;
       font-size: 0.78rem;
-      font-weight: 700;
+    }
+    .platform-row dt {
+      color: var(--muted);
+      font-family: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+    }
+    .platform-row dd { font-weight: 800; }
+    .section-heading {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      margin: 0 0 12px;
+      font-family: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+      color: var(--muted);
+      font-size: 0.72rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
     }
     .projects {
       display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 18px;
+      border-top: 1px solid var(--ink);
     }
     .repo-card {
-      position: relative;
-      min-height: 280px;
-      padding: 28px;
-      border: 1px solid var(--line);
-      border-radius: 18px;
-      background: linear-gradient(145deg, rgba(24, 38, 62, 0.94), var(--panel));
-      box-shadow: 0 18px 48px rgba(0, 0, 0, 0.16);
-      transition: transform 180ms ease, border-color 180ms ease, box-shadow 180ms ease;
-    }
-    .repo-card:hover {
-      transform: translateY(-4px);
-      border-color: rgba(103, 232, 249, 0.36);
-      box-shadow: 0 22px 56px rgba(0, 0, 0, 0.24);
+      display: grid;
+      grid-template-columns: minmax(260px, 0.9fr) minmax(300px, 1.1fr);
+      gap: 48px;
+      align-items: start;
+      min-height: 210px;
+      padding: 30px 0;
+      border-bottom: 1px solid var(--line);
     }
     .repo-card h2 {
-      margin: 0 0 12px;
-      font-size: clamp(1.15rem, 2.5vw, 1.45rem);
-      line-height: 1.25;
+      margin: 0;
+      font-size: clamp(1.25rem, 2.4vw, 1.75rem);
+      line-height: 1.12;
+      letter-spacing: -0.025em;
     }
     .repo-card h2 a {
       color: var(--ink);
       text-decoration: none;
     }
-    .repo-card h2 a::after { content: " ↗"; color: var(--accent); }
+    .repo-card h2 a::after {
+      content: "↗";
+      display: inline-block;
+      margin-left: 8px;
+      color: var(--accent);
+      font-family: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+      font-size: 0.68em;
+      transition: transform 180ms ease;
+    }
     .repo-card h2 a:hover { color: var(--accent); }
-    .repo-card p { color: var(--muted); }
+    .repo-card h2 a:hover::after { transform: translate(2px, -2px); }
+    .repo-card p { margin: 0; }
+    .repo-description {
+      max-width: 600px;
+      color: var(--muted);
+      font-size: 1rem;
+    }
     .status {
-      position: absolute;
-      right: 28px;
-      bottom: 24px;
-      left: 28px;
-      margin: 0;
-      padding-top: 16px;
-      border-top: 1px solid var(--line);
-      font-size: 0.82rem;
+      margin-top: 28px !important;
+      font-family: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+      font-size: 0.76rem;
       font-weight: 800;
+      line-height: 1.5;
     }
     .status-working { color: var(--green); }
     .status-note { color: var(--amber); }
     footer {
-      padding: 24px 0 36px;
-      border-top: 1px solid var(--line);
-      color: #8491a3;
+      display: flex;
+      justify-content: space-between;
+      gap: 24px;
+      padding: 22px 0 36px;
+      border-top: 1px solid var(--ink);
+      color: var(--muted);
       font-size: 0.88rem;
     }
-    footer a { color: #b8c2cf; }
+    footer p { margin: 0; }
+    footer a { color: var(--ink); text-decoration-thickness: 1px; text-underline-offset: 3px; }
     footer a:hover { color: var(--accent); }
     @media (max-width: 760px) {
-      .shell { width: min(100% - 32px, 1120px); }
-      header { padding-top: 24px; }
-      .hero { grid-template-columns: 1fr; gap: 24px; padding: 54px 0 38px; }
-      .chip-list { justify-content: flex-start; max-width: none; }
-      .projects { grid-template-columns: 1fr; }
-      .repo-card { min-height: 260px; }
+      .shell { width: min(100% - 32px, 1180px); }
+      header { min-height: 72px; }
+      .hero { grid-template-columns: 1fr; gap: 36px; padding: 46px 0 56px; }
+      h1 { max-width: 600px; font-size: clamp(2.5rem, 10.5vw, 4.5rem); }
+      .platform { max-width: none; }
+      .repo-card { grid-template-columns: 1fr; gap: 18px; min-height: 0; }
+      .status { margin-top: 18px !important; }
+      footer { flex-direction: column; }
     }
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
-      .repo-card { transition: none; }
+      .repo-card h2 a::after { transition: none; }
     }
   </style>
 </head>
@@ -203,27 +239,33 @@
           <h1 id="page-title">Xiaomi Steppe Development</h1>
           <p class="hero-copy">Open-source TWRP custom recovery and LineageOS 24.0 device configurations for Redmi 17 5G, POCO M8x 5G, and Redmi M100.</p>
         </div>
-        <div class="chip-list" aria-label="Platform details">
-          <span class="chip">Android 17</span>
-          <span class="chip">GKI 6.12</span>
-          <span class="chip">Snapdragon 4 Gen 5</span>
-        </div>
+        <dl class="platform" aria-label="Platform details">
+          <div class="platform-row"><dt>OS</dt><dd>Android 17</dd></div>
+          <div class="platform-row"><dt>Kernel</dt><dd>GKI 6.12</dd></div>
+          <div class="platform-row"><dt>SoC</dt><dd>Snapdragon 4 Gen 5</dd></div>
+        </dl>
       </section>
+      <p class="section-heading"><span>Repositories</span><span>01—02</span></p>
       <section class="projects" aria-label="Device tree projects">
         <article class="repo-card">
-          <h2><a href="https://github.com/Awmid/twrp_device_xiaomi_steppe" rel="noopener">Awmid/twrp_device_xiaomi_steppe</a></h2>
-          <p>TWRP custom recovery device tree for Redmi 17 5G, POCO M8x 5G, and Redmi M100 on Android 17.</p>
-          <p class="status status-working">● Working — boots, touch, and /data decryption verified on Redmi 17 5G</p>
+          <h2><a href="https://github.com/Awmid/twrp_device_xiaomi_steppe" rel="noopener">twrp_device_xiaomi_steppe</a></h2>
+          <div>
+            <p class="repo-description">TWRP custom recovery device tree for Redmi 17 5G, POCO M8x 5G, and Redmi M100 on Android 17.</p>
+            <p class="status status-working">WORKING — boots, touch, and /data decryption verified on Redmi 17 5G</p>
+          </div>
         </article>
         <article class="repo-card">
-          <h2><a href="https://github.com/Awmid/device_xiaomi_steppe" rel="noopener">Awmid/device_xiaomi_steppe</a></h2>
-          <p>LineageOS 24.0 device tree for Redmi 17 5G using the SM4850 platform and GKI 6.12 kernel.</p>
-          <p class="status status-note">● In progress — static configuration, awaiting real build testing</p>
+          <h2><a href="https://github.com/Awmid/device_xiaomi_steppe" rel="noopener">device_xiaomi_steppe</a></h2>
+          <div>
+            <p class="repo-description">LineageOS 24.0 device tree for Redmi 17 5G using the SM4850 platform and GKI 6.12 kernel.</p>
+            <p class="status status-note">IN PROGRESS — static configuration, awaiting real build testing</p>
+          </div>
         </article>
       </section>
     </main>
     <footer>
       <p>Maintained by <a href="https://github.com/Awmid" rel="noopener">Awmid on GitHub</a> · Licensed under Apache-2.0</p>
+      <p>Device development index</p>
     </footer>
   </div>
 </body>
